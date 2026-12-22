@@ -12,41 +12,47 @@ html,body{height:100%}
 body{margin:0;background:var(--pale);color:var(--ink);font:16px/1.4 LF,system-ui,sans-serif;overflow:hidden}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
 :focus-visible{outline:3px solid var(--me);outline-offset:2px}
-#app{height:100vh;height:100dvh;max-width:520px;margin:0 auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--pale);position:relative}
-header{background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;z-index:3}
-.t{display:flex;justify-content:space-between;align-items:center;gap:12px}
-h1{margin:0;font-size:20px;line-height:1.15;font-weight:600}
-#lng{min-width:44px;min-height:44px;font-weight:600;color:#fff;text-align:end}
-.sr{display:flex;background:#fff;color:#1b1517;border-radius:8px;align-items:center}
-#q{flex:1;height:52px;border:0;background:none;color:#1b1517;font-size:18px;padding:0 14px;border-radius:8px}#q::placeholder{color:#655c5f}#q::-webkit-search-cancel-button{display:none}
-#x{width:52px;height:52px;font-size:26px;line-height:1;color:#1b1517}
-#top{display:flex;align-items:center;gap:12px;margin:8px 0 -6px;padding:0 0 0 6px}#top .dot{width:14px;height:14px;background:#6db0ff;box-shadow:0 0 0 3px #6db0ff55}#top span{flex:1;font-weight:600;font-size:15px}#tc{min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#fff;margin-right:-12px}
-#stage{position:relative;min-height:0}
-#mw{position:absolute;inset:0;overflow:auto;overscroll-behavior:contain}
+#app{height:100vh;height:100dvh;max-width:520px;margin:0 auto;background:var(--pale);position:relative;overflow:hidden}
+header,#sheet{position:absolute;left:0;right:0}header{top:0}#sheet{bottom:0}.away header{transform:translateY(-104%)}.away #sheet{transform:translateY(104%)}
+@media(prefers-reduced-motion:no-preference){.sl header,.sl #sheet{transition:transform .22s ease-out}#ov,#loc{transition:top .22s,bottom .22s}}
+header{background:var(--red);color:#fff;padding:calc(8px + env(safe-area-inset-top)) 10px 2px;z-index:3}
+.t{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.vh{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+#lng{min-width:44px;min-height:44px;font-weight:600;color:#fff;text-align:center}
+.sr{flex:1;display:flex;background:#fff;color:#1b1517;border-radius:8px;align-items:center}
+#q{flex:1;width:100%;height:44px;border:0;background:none;color:#1b1517;font-size:17px;padding:0 12px;border-radius:8px}#q::placeholder{color:#655c5f}#q::-webkit-search-cancel-button{display:none}
+#x{width:44px;height:44px;font-size:26px;line-height:1;color:#1b1517}
+#top{display:flex;align-items:center;gap:12px;height:38px;padding:0 0 0 6px}#top .dot{width:14px;height:14px;background:#6db0ff;box-shadow:0 0 0 3px #6db0ff55}#top span{flex:1;font-weight:600;font-size:15px}#tc{min-height:44px;padding:0 12px;font-weight:600;text-decoration:underline;text-underline-offset:3px;color:#fff;margin-right:-8px}
+#stage{position:absolute;inset:0}
+#mw{position:absolute;inset:0;overflow:auto;padding:var(--hh,0) 0 var(--sh,0);overscroll-behavior:contain}
 #map{display:block;width:100%;height:auto;touch-action:pan-y}
 #map text{text-anchor:middle;dominant-baseline:central;font-weight:600;fill:var(--ink);pointer-events:none}
 .s{fill:var(--bg);stroke:light-dark(#8d8386,#75696d);stroke-width:.05;cursor:pointer}.s.to{fill:var(--red);stroke:var(--red)}.s.me{fill:color-mix(in srgb,var(--me) 25%,var(--bg))}
 #map text.w1{fill:#fff}#map text.n{font-weight:400}
-#loc{position:absolute;right:12px;bottom:12px;width:48px;height:48px;border-radius:50%;background:var(--bg);box-shadow:0 1px 6px #0005;display:grid;place-items:center}
+#loc{position:absolute;right:12px;bottom:calc(var(--sh,0px) + 12px);width:48px;height:48px;border-radius:50%;background:var(--bg);box-shadow:0 1px 6px #0005;display:grid;place-items:center}
+#ov{position:absolute;right:10px;top:calc(var(--hh,0px) + 10px);min-height:44px;padding:0 14px;border-radius:22px;background:var(--bg);box-shadow:0 1px 6px #0005;font-weight:600;font-size:15px}
+.all #map{width:auto;height:100%;margin:0 auto}.all #map text.n{display:none}
+.gr{display:block;width:100%;min-height:20px;padding:0;touch-action:none}.gr i{display:block;width:40px;height:4px;border-radius:2px;margin:0 auto;background:currentColor;opacity:.45}#sheet,header{touch-action:none}#sheet .gr{min-height:18px;margin-top:-2px}#sheet .gr span{display:none}.low #sb{display:none}#sheet.low .gr{min-height:44px;padding:2px 4px}#sheet.low .gr span{display:block;margin-top:6px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}header.low .t{display:none}#hg{min-height:14px;margin-top:-4px;color:#fff}#hg i{width:32px;height:3px}@media(prefers-reduced-motion:no-preference){.snap{transition:transform .18s ease-out}}
+.away #mw.all{padding:8px 0}.away #ov{top:calc(10px + env(safe-area-inset-top))}.away #loc{bottom:calc(12px + env(safe-area-inset-bottom))}
 .dot{flex:none;width:16px;height:16px;border-radius:50%;background:var(--me);box-shadow:0 0 0 4px color-mix(in srgb,var(--me) 28%,transparent)}
-#res{list-style:none;margin:0;padding:0;position:absolute;inset:0;background:var(--bg);overflow:auto;z-index:2}
+#res{list-style:none;margin:0;padding:0;position:absolute;inset:var(--hh,0) 0 0;background:var(--bg);overflow:auto;z-index:2}
 #res button{display:flex;gap:14px;align-items:center;width:100%;min-height:58px;border-bottom:1px solid var(--line);text-align:start;padding:8px 14px;font-size:17px}
 #res p{padding:18px 14px;margin:0}
 .no{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:8px;background:light-dark(#f3e6c8,#4a3a17);font-weight:600;font-size:18px}
-#sheet{background:var(--bg);padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0002;z-index:3}
-#sheet h2{margin:0;font-size:20px;line-height:1.2;font-weight:600}
-#sheet p{margin:2px 0 0;color:var(--mute)}
-.hd{display:flex;gap:12px;align-items:center}.hd>div{flex:1}.hd .no{background:var(--red);color:#fff;width:50px;height:50px;font-size:21px}
-.ic{width:44px;height:44px;font-size:26px;line-height:1;margin:-6px -8px 0 0;align-self:flex-start}
+#sheet{background:var(--bg);padding:4px 12px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -2px 12px #0002;z-index:3}
+#sheet h2{margin:0;font-size:18px;line-height:1.2;font-weight:600}
+#sheet p{margin:0;color:var(--mute);font-size:15px;line-height:1.3}
+.hd{display:flex;gap:12px;align-items:center}.hd>div{flex:1}.hd .no{background:var(--red);color:#fff;width:42px;height:42px;font-size:19px}
+.ic{width:44px;height:44px;font-size:26px;line-height:1;margin:-2px -8px 0 0;align-self:flex-start}
 .at{display:flex;align-items:center;gap:14px;margin-top:12px;padding:0 4px}.at span{flex:1;font-weight:600}
 .lk{min-height:44px;font-weight:600;color:var(--redt);text-decoration:underline;text-underline-offset:3px;padding:0 4px}
 ol{list-style:none;margin:12px 0 0;padding:0}ol li{display:flex;gap:12px;padding:5px 0;align-items:baseline}ol i{font-style:normal;font-weight:600;width:22px;text-align:center;color:var(--redt);font-size:19px;line-height:1}
-.row{display:flex;gap:10px;margin-top:12px}.row>*{flex:1}
-.b{min-height:52px;border-radius:8px;font-weight:600;font-size:17px;padding:0 12px;border:1.5px solid light-dark(#8d8386,#75696d);display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}
+.row{display:flex;gap:8px;margin-top:8px}.row>*{flex:1}
+.b{min-height:44px;border-radius:8px;font-weight:600;font-size:16px;padding:0 12px;border:1.5px solid light-dark(#8d8386,#75696d);display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:inherit}
 .p{background:var(--red);border-color:var(--red);color:#fff;flex:1.5!important}
-#sheet.pk{background:var(--me);color:var(--onme)}#sheet.pk p{color:inherit}.pk .b{border-color:currentColor}.pk .b[aria-pressed=true]{background:var(--onme);color:var(--me)}#sheet .q{display:block;margin:10px 0 6px;font-weight:600;line-height:1.3}.gs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.gs .b{padding:0;min-height:48px}#ps{width:100%;height:52px;border-radius:8px;border:0;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:#1b1517}.pk :focus-visible,#top :focus-visible{outline-color:#fff}
-.big{display:flex;gap:14px;align-items:center}.big i{font-style:normal;font-size:44px;line-height:1;font-weight:600;color:var(--me)}.big b{font-size:30px;line-height:1.1;font-weight:600}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:14px;color:var(--mute)}
+#sheet.pk{background:var(--me);color:var(--onme)}#sheet.pk p{color:inherit}.pk .b{border-color:currentColor}.pk .b[aria-pressed=true]{background:var(--onme);color:var(--me)}#sheet .q{display:block;margin:4px 0;font-weight:600;font-size:15px;line-height:1.3}.gs{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.gs .b{padding:0;min-height:44px}#ps{flex:2.4!important;height:44px;border-radius:8px;border:0;padding:0 12px;font:inherit;font-size:17px;background:#fff;color:#1b1517}.pk :focus-visible,#top :focus-visible{outline-color:#fff}
+.big{display:flex;gap:12px;align-items:center}.big>div{flex:1}.big .b{min-width:84px}.big i{font-style:normal;font-size:38px;line-height:1;font-weight:600;color:var(--me)}.big b{font-size:24px;line-height:1.1;font-weight:600}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;line-height:1.25}.foot small{display:block;font-size:13px;color:var(--mute)}.foot .lk{flex:none}
 dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:520px;height:100dvh;max-height:none;background:var(--bg);color:var(--ink)}
 .fb{padding:16px}.fb h2{font-size:22px;margin:0;font-weight:600}fieldset{border:0;padding:0;margin:20px 0 0}legend,.f{font-weight:600;padding:0;margin:0 0 8px;display:block}.f{margin-top:20px}
 .o{display:flex;flex-wrap:wrap;gap:8px}.o label{min-height:46px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:8px;padding:0 14px}.o label:has(:checked){border-color:var(--redt);box-shadow:inset 0 0 0 1px var(--redt)}
@@ -54,11 +60,10 @@ dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:520px;height:100dvh
 .msg{white-space:pre-wrap;background:var(--pale);border-radius:8px;padding:12px;overflow-wrap:anywhere}
 </style></head><body>
 <div id="app">
-<header><div class="t"><h1>Kuyumcular Çarşısı</h1><button id="lng"></button></div>
-<div class="sr"><input id="q" type="search" autocomplete="off" enterkeyhint="go" aria-controls="res"><button id="x" hidden>×</button></div>
-<div id="top"><i class="dot"></i><span id="tw"></span><button id="tc"></button></div></header>
-<div id="stage"><div id="mw"><svg id="map" role="group"></svg></div><button id="loc"><span class="dot"></span></button><ul id="res" hidden></ul></div>
-<section id="sheet" aria-live="polite"></section>
+<header><h1 class="vh">Kuyumcular Çarşısı</h1><div class="t"><div class="sr"><input id="q" type="search" autocomplete="off" enterkeyhint="go" aria-controls="res"><button id="x" hidden>×</button></div><button id="lng"></button></div>
+<div id="top"><i class="dot"></i><span id="tw"></span><button id="tc"></button></div><button id="hg" class="gr"><i></i></button></header>
+<div id="stage"><div id="mw"><svg id="map" role="group"></svg></div><button id="ov"></button><button id="loc"><span class="dot"></span></button><ul id="res" hidden></ul></div>
+<section id="sheet"><button id="grip" class="gr"><i></i><span></span></button><div id="sb" aria-live="polite"></div></section>
 </div>
 <dialog id="fb"><div class="fb">
  <div class="hd"><div><h2 data-t="fbT"></h2></div><button class="ic" id="fx">×</button></div>
@@ -74,21 +79,21 @@ dialog{border:0;padding:0;margin:0 auto;width:100%;max-width:520px;height:100dvh
 // SHOP NAMES: replace these sample names with the real list. "" = no name yet.
 const NAMES={1:"Defne Altın",2:"Zümrüt Kuyumculuk",3:"Lale Pırlanta",4:"Körfez Sarrafiye",5:"Efes Altın",6:"Mercan Takı",7:"İnci Kuyumculuk",8:"Güneş Sarraf",9:"Yakut Atölye",10:"Agora Altın",11:"Safir Pırlanta",12:"Çınar Kuyumculuk",13:"Papatya Alyans",14:"Pusula Tamir",15:"Akik Gümüş",16:"Kordon Kuyumculuk",17:"Ege Bilezik",18:"Nar Takı",19:"Saat Kulesi Altın",20:"Turkuaz Gümüş",21:"Şadırvan Kuyumculuk",22:"Menekşe Alyans",23:"Terazi Altın",24:"Yıldız Pırlanta",25:"Deniz Sarrafiye",26:"Çeşni Ayar Evi",27:"Hisar Kuyumculuk",28:"Anka Altın",29:"Mine Atölye",30:"Kristal Takı",31:"Sedef Kuyumculuk",32:"İmbat Altın",33:"Oya Gümüş",34:"Tuğra Gravür",36:"Kemer Kuyumculuk"};
 const D={"len":57.0,"shops":[[1,1,0.0,3.2],[2,-1,0.0,2.8],[3,1,3.2,3.6],[4,-1,2.8,2.6],[5,1,6.8,4.2],[6,-1,5.4,3.2],[7,1,12.8,2.6],[8,-1,8.6,3.6],[9,1,15.4,2.6],[10,-1,12.2,2.6],[11,1,18.0,2.6],[12,-1,14.8,2.8],[13,1,20.6,3.2],[14,-1,17.6,1.9],[15,1,23.8,3.2],[16,-1,21.1,2.8],[17,1,27.0,2.51],[18,-1,23.9,2.6],[19,1,29.51,3.4],[20,-1,26.5,3.01],[21,1,32.91,4.6],[22,-1,29.51,2.6],[23,1,39.11,2.6],[24,-1,32.11,3.4],[25,1,41.71,3.0],[26,-1,35.51,2.8],[27,1,44.71,3.2],[28,-1,38.31,4.7],[29,1,47.91,2.6],[30,-1,44.81,2.8],[31,1,52.51,2.6],[32,-1,47.61,3.4],[33,1,55.11,1.93],[34,-1,51.01,3.4],[36,-1,54.41,2.63]],"alleys":[[11.0,1.8,1,"gateB"],[19.5,1.6,-1,"pocket1"],[37.51,1.6,1,"pocket2"],[43.01,1.8,-1,"pocket3"],[50.51,2.0,1,"gateC"]],"knee":29.5};
-const T={tr:{lng:"English",find:"Dükkan adı veya numarası",clr:"Temizle",cen:"Konumumu göster",idle:"Hangi dükkana gidiyorsunuz?",idle2:"Yukarıdan arayın ya da haritada dokunun.",here:"Buradasınız: ",chg:"Değiştir",pick:"Neredesiniz?",p1:"1. Hangi kapıdan girdiniz?",p2:"2. Hangi dükkanın yakınındasınız? Haritada da dokunabilirsiniz.",still:"Hâlâ kapıdayım",ok2:"Tamam",ta:"Geri dönün",both:(g,n)=>`Kapı ${g} girişi, No. ${n} yakını`,gate:"Kapı ",lan:"Fener-harita",mid:"Ortadaki fener",back:"arka dükkanlar",none:"Bulunamadı. Adın bir kısmını veya numarasını yazın.",noN:"Ad henüz eklenmedi",N:"kuzey sıra",S:"güney sıra",go:"Yürümeye başla",stop:"Durdur",im:"Ben buradayım",close:"Kapat",
+const T={tr:{lng:"EN",find:"Dükkan adı veya numarası",clr:"Temizle",cen:"Konumumu göster",up:"Paneli aç",down:"Paneli gizle",full:"Tüm çarşı",zoom:"Yakınlaş",idle:"Gideceğiniz dükkana dokunun",idle2:"Yukarıdan arayın ya da haritada dokunun.",here:"Buradasınız: ",chg:"Değiştir",pick:"Neredesiniz?",p1:"Hangi kapıdan girdiniz?",p2:"Yakınınızdaki dükkan (haritada da dokunabilirsiniz)",still:"Hâlâ kapıdayım",ok2:"Tamam",ta:"Geri dönün",both:(g,n)=>`Kapı ${g} girişi, No. ${n} yakını`,gate:"Kapı ",lan:"Fener-harita",mid:"Ortadaki fener",back:"arka dükkanlar",none:"Bulunamadı. Adın bir kısmını veya numarasını yazın.",noN:"Ad henüz eklenmedi",N:"kuzey sıra",S:"güney sıra",go:"Yürümeye başla",stop:"Durdur",im:"Ben buradayım",close:"Kapat",
  tl:"Girince sola dönün",tr:"Girince sağa dönün",walk:(d,g)=>`${g} yönünde ${d} m yürüyün`,left:"Dükkan solunuzda",right:"Dükkan sağınızda",same:"Zaten bu dükkanın önündesiniz.",cross:"Dükkan tam karşınızda.",near:"Dükkan hemen yanınızda.",sum:(d,s)=>`${d} m, yaklaşık ${s} sn`,est:"Nokta yürüyüş hızınızı tahmin eder. Şaşarsa yukarıdaki “Değiştir” ile yakınınızdaki dükkanı seçin.",
  done:"Vardınız",other:"Başka dükkan ara",note:"Dükkan adları şimdilik örnektir.",fbL:"Kuyumcu musunuz?",fbT:"Kuyumcular için: görüşünüz",
- q1:"Müşterileriniz çoğunlukla hangi kapıdan giriyor?",q2:"Numaralar ve bu harita dükkanınızı bulmayı kolaylaştırır mı?",q3:"Dar ara sokaklarda en çok ne gerekli?",q4:"Eklemek istedikleriniz",q5:"Dükkan no. ve adı (haritaya eklemek için)",o2:["Evet","Biraz","Hayır"],o3:["Işık","Tabela","Temizlik","Gece kapısı"],send:"Mesajı hazırla",wa:"WhatsApp'ta aç",copy:"Kopyala",ok:"Kopyalandı",rd:"Henüz gönderilmedi. WhatsApp'ta kişiyi seçip gönderin:"},
-en:{lng:"Türkçe",find:"Shop name or number",clr:"Clear",cen:"Show my location",idle:"Which shop are you looking for?",idle2:"Search above, or tap a shop on the map.",here:"You are at ",chg:"Change",pick:"Where are you?",p1:"1. Which gate did you come in from?",p2:"2. Which shop are you near? You can also tap it on the map.",still:"Still at the gate",ok2:"Done",ta:"Turn around",both:(g,n)=>`In by Gate ${g}, near No. ${n}`,gate:"Gate ",lan:"Lantern-map",mid:"Middle lantern",back:"shops behind",none:"Not found. Type part of the name, or the number.",noN:"Name not added yet",N:"north row",S:"south row",go:"Start walking",stop:"Stop",im:"I am here",close:"Close",
+ q1:"Yeni müşteriler dükkanınızı bulmakta zorlanıyor mu?",q2:"Numaralar ve bu harita dükkanınızı bulmayı kolaylaştırır mı?",q3:"Dar ara sokaklarda en çok ne gerekli?",q4:"Eklemek istedikleriniz",q5:"Dükkan no. ve adı (haritaya eklemek için)",o2:["Evet","Biraz","Hayır"],o3:["Işık","Tabela","Temizlik","Gece kapısı"],send:"Mesajı hazırla",wa:"WhatsApp'ta aç",copy:"Kopyala",ok:"Kopyalandı",rd:"Henüz gönderilmedi. WhatsApp'ta kişiyi seçip gönderin:"},
+en:{lng:"TR",find:"Shop name or number",clr:"Clear",cen:"Show my location",up:"Show panel",down:"Hide panel",full:"Whole bazaar",zoom:"Zoom in",idle:"Tap the shop you want",idle2:"Search above, or tap a shop on the map.",here:"You are at ",chg:"Change",pick:"Where are you?",p1:"Which gate did you come in from?",p2:"Shop near you (or tap it on the map)",still:"Still at the gate",ok2:"Done",ta:"Turn around",both:(g,n)=>`In by Gate ${g}, near No. ${n}`,gate:"Gate ",lan:"Lantern-map",mid:"Middle lantern",back:"shops behind",none:"Not found. Type part of the name, or the number.",noN:"Name not added yet",N:"north row",S:"south row",go:"Start walking",stop:"Stop",im:"I am here",close:"Close",
  tl:"Turn left as you enter",tr:"Turn right as you enter",walk:(d,g)=>`Walk ${d} m towards ${g}`,left:"The shop is on your left",right:"The shop is on your right",same:"You are already at this shop.",cross:"The shop is right across from you.",near:"The shop is right beside you.",sum:(d,s)=>`${d} m, about ${s} s`,est:"The dot estimates your walking speed. If it drifts, tap “Change” at the top and pick the shop near you.",
  done:"You have arrived",other:"Find another shop",note:"Shop names are samples for now.",fbL:"Are you a jeweller?",fbT:"For jewellers: your feedback",
- q1:"Which gate do most of your customers use?",q2:"Would the numbers and this map help people find your shop?",q3:"What do the narrow side alleys need most?",q4:"Anything to add",q5:"Shop no. and name (to add it to the map)",o2:["Yes","A little","No"],o3:["Light","A sign","Cleaning","A night gate"],send:"Prepare message",wa:"Open in WhatsApp",copy:"Copy",ok:"Copied",rd:"Not sent yet. Choose the person in WhatsApp and send:"}};
+ q1:"Do new customers have trouble finding your shop?",q2:"Would the numbers and this map help people find your shop?",q3:"What do the narrow side alleys need most?",q4:"Anything to add",q5:"Shop no. and name (to add it to the map)",o2:["Yes","A little","No"],o3:["Light","A sign","Cleaning","A night gate"],send:"Prepare message",wa:"Open in WhatsApp",copy:"Copy",ok:"Copied",rd:"Not sent yet. Choose the person in WhatsApp and send:"}};
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const nz=s=>s.toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
 const al=D.alleys,GN={gateB:"B",gateC:"F",pocket1:"C",pocket2:"D",pocket3:"E"},GT={A:0,G:D.len},GS={},GA=[..."ABCDEFG"];al.forEach(([a,w,sd,r])=>{GT[GN[r]]=a+w/2;GS[GN[r]]=sd});
 const S={};D.shops.forEach(([n,side,t,w])=>S[n]={n,side,a:t,w,t:t+w/2});
 const head=1;
 const X=9.2,W=3.4,DP=5.6,Y0=4.2,y=t=>Y0+(head>0?D.len-t:t),yt=(a,w)=>head>0?y(a+w):y(a),sx=side=>side*-head,VW=X*2,VH=Y0*2+D.len;
-let L="",me={g:"A",s:null},wd=1,to=null,pick=false,walk=null,pos=null,done=false;
+let ov=false,L="",me={g:"A",s:null},wd=1,to=null,pick=false,walk=null,pos=null,done=false;
 const mt=()=>me.s?S[me.s].t:GT[me.g];
 const mn=()=>me.s?T[L].both(me.g,me.s):T[L].here+T[L].gate+me.g;
 const ed=()=>me.g==="A"?1:me.g==="G"?-1:0;
@@ -103,7 +108,7 @@ function draw(){
     if(r[0]==="p")s+=`<text class="n" x="${hx+side*1.15}" y="${yc}" font-size=".56" style="text-anchor:${side>0?"start":"end"}">${side>0?"":"← "}${t.back}${side>0?" →":""}</text>`});
   s+=`<line x1="${X}" x2="${X}" y1="${Y0-1}" y2="${Y0+D.len+1}" stroke="var(--brass)" stroke-width=".2"/>`;
   for(const n in S){const o=S[n],x=sx(o.side)>0?X+W/2:X-W/2-DP,c=to==n?" to":me.s==n?" me":"",f=(NAMES[n]||"").split(" ")[0],k=to==n?"w1":"";
-    s+=`<rect class="s${c}" data-n="${n}" x="${x}" y="${yt(o.a,o.w)+.05}" width="${DP}" height="${o.w-.1}" rx=".15"/><text class="${k}" x="${x+DP/2}" y="${y(o.t)-(f?(o.w<2.2?.36:.42):0)}" font-size="${o.w<2.2?.95:1.1}">${n}</text>`;
+    s+=`<rect class="s${c}" data-n="${n}" x="${x}" y="${yt(o.a,o.w)+.05}" width="${DP}" height="${o.w-.1}" rx=".15"/><text class="m ${k}" x="${x+DP/2}" y="${y(o.t)-(f&&!ov?(o.w<2.2?.36:.42):0)}" font-size="${ov?(o.w<2.2?1.6:1.9):o.w<2.2?.95:1.1}">${n}</text>`;
     if(f)s+=`<text class="n ${k}" x="${x+DP/2}" y="${y(o.t)+(o.w<2.2?.46:.56)}" font-size="${o.w<2.2?.64:.72}">${esc(f)}</text>`}
   for(const[g,a]of[["A",0],["G",D.len]]){const b=y(a)>VH/2?y(a)+1.7:y(a)-1.7;s+=`<g data-g="${g}" style="cursor:pointer"><rect x="${X-W/2}" y="${y(a)-.15}" width="${W}" height=".3" fill="var(--red)"/><circle cx="${X}" cy="${b}" r="1.1" fill="var(--red)" ${me.g===g?'stroke="var(--me)" stroke-width=".3"':""}/><text class="w1" x="${X}" y="${b}" font-size="1.35">${g}</text></g><text class="n" x="${X+2.2}" y="${b}" font-size=".85" style="text-anchor:start">${a?"Kemeraltı":"Mezarlıkbaşı"}</text>`}
   s+=`<g><circle cx="${X}" cy="${y(D.knee)}" r=".7" fill="var(--bg)" stroke="var(--brass)" stroke-width=".22"/></g>`;
@@ -111,42 +116,64 @@ function draw(){
   if(to){const o=S[to],e=X+sx(o.side)*W/2;s+=`<path d="M${X} ${y(p)}V${y(o.t)}H${e}" fill="none" stroke="var(--me)" stroke-width=".5" stroke-linecap="round" stroke-linejoin="round"/>`}
   s+=`<circle cx="${X}" cy="${y(p)}" r="1.3" fill="var(--me)" opacity=".25"/><circle cx="${X}" cy="${y(p)}" r=".72" fill="var(--me)" stroke="#fff" stroke-width=".2"/>`;
   const m=$("map");m.setAttribute("viewBox",`0 0 ${VW} ${VH}`);m.innerHTML=s;seen()}
-function scroll(t,sm){const w=$("mw"),k=w.clientWidth/VW;w.scrollTo({top:y(t)*k-w.clientHeight*(way()>0?.72:way()<0?.28:.5),behavior:sm&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"auto"})}
+let hh=0,sh=0,away=false,user=false,last=0,acc=0,hid=0,shown=0;
+function measure(){const a=$("app"),w=$("mw"),h=$("top").parentNode.offsetHeight,d=h-hh;hh=h;sh=$("sheet").offsetHeight;a.style.setProperty("--hh",hh+"px");a.style.setProperty("--sh",sh+"px");if(d&&w.scrollTop)w.scrollTop+=d}
+function bars(v){$("app").classList.add("sl");away=!v;$("app").classList.toggle("away",away);acc=0;shown=0;if(typeof seen==="function")seen()}
+function scroll(t,sm){if(ov)return;user=false;const w=$("mw"),k=w.clientWidth/VW,v=w.clientHeight-hh-sh;w.scrollTo({top:y(t)*k-v*(to||pick||wd?(way()>0?.72:way()<0?.28:.5):.5),behavior:sm&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"auto"})}
 function steps(){const t=T[L],o=S[to],a=mt(),d=Math.abs(o.t-a),dir=o.t>=a?1:-1,m=Math.round(d),left=(o.side>0)===(dir>0),out=[];
   if(d<1.6)return{m:0,l:[["●",me.s==to?t.same:me.s&&S[me.s].side!==o.side?t.cross:t.near]]};
   if(!me.s&&GS[me.g])out.push((GS[me.g]>0)===(dir>0)?[me.g,t.tl]:[me.g,t.tr]);else if(wd&&wd!==dir)out.push(["↻",t.ta]);
   out.push([dir>0?"↑":"↓",t.walk(m,t.gate+(dir>0?"G":"A"))],["●",left?t.left:t.right]);return{m,l:out}}
 const sec=m=>Math.max(4,Math.round(m/1.2));
-function sheet(){const h=$("sheet"),t=T[L];h.className=pick?"pk":"";
+let low=false;
+function sheet(){const h=$("sb"),t=T[L];$("sheet").className=(pick?"pk":"")+(low?" low":"");$("grip").ariaLabel=low?t.up:t.down;$("grip").ariaExpanded=!low;$("grip").lastChild.textContent=to?`${to} ${NAMES[to]||""}`:t.idle;
   const btn=(i,x,c="")=>`<button class="b ${c}" id="${i}">${x}</button>`,on=(i,f)=>{const e=$(i);if(e)e.onclick=f};
-  if(pick){h.innerHTML=`<h2>${t.pick}</h2><p class="q">${t.p1}</p><div class="gs">${GA.map(g=>`<button class="b" data-pg="${g}" aria-pressed="${me.g===g}" aria-label="${t.gate+g}">${g}</button>`).join("")}</div><label class="q" for="ps">${t.p2}</label><select id="ps"><option value="">${t.still}</option>${Object.keys(S).map(n=>`<option value="${n}"${me.s==n?" selected":""}>${n}  ${esc(NAMES[n]||"")}</option>`).join("")}</select><div class="row">${btn("pc",t.ok2)}</div>`;
+  if(pick){h.innerHTML=`<p class="q">${t.p1}</p><div class="gs">${GA.map(g=>`<button class="b" data-pg="${g}" aria-pressed="${me.g===g}" aria-label="${t.gate+g}">${g}</button>`).join("")}</div><label class="q" for="ps">${t.p2}</label><div class="row" style="margin-top:0"><select id="ps"><option value="">${t.still}</option>${Object.keys(S).map(n=>`<option value="${n}"${me.s==n?" selected":""}>${n}  ${esc(NAMES[n]||"")}</option>`).join("")}</select>${btn("pc",t.ok2)}</div>`;
     h.querySelectorAll("[data-pg]").forEach(b=>b.onclick=()=>{setGate(b.dataset.pg);const e=h.querySelector(`[data-pg=${b.dataset.pg}]`);if(e)e.focus()});$("ps").onchange=e=>setShop(+e.target.value||null);on("pc",()=>pk(false));return}
-  if(!to){h.innerHTML=`<h2>${t.idle}</h2><p>${t.idle2}</p><div class="at"><i class="dot"></i><span>${mn()}</span><button class="lk" id="ch">${t.chg}</button></div><div class="foot"><span>${t.note}</span><button class="lk" id="fo1">${t.fbL}</button></div>`;
+  if(!to){h.innerHTML=`<div class="foot"><span><b>${t.idle}</b><small>${t.note}</small></span><button class="lk" id="fo1">${t.fbL}</button></div>`;
     on("ch",()=>pk(true));on("fo1",()=>$("fb").showModal());return}
   const o=S[to],r=steps(),nm=esc(NAMES[to]||t.noN);
   const hd=x=>`<div class="hd"><span class="no">${to}</span><div><h2>${nm}</h2><p>${x}</p></div><button class="ic" id="cl" aria-label="${t.close}">×</button></div>`;
   if(done)h.innerHTML=hd(t.done)+`<div class="row">${btn("ot",t.other,"p")}</div>`;
   else if(walk){const dir=o.t>=(pos??mt())?1:-1,left=(o.side>0)===(dir>0);
-    h.innerHTML=`<div class="big"><i>${dir>0?"↑":"↓"}</i><div><b id="sum"></b><p>No. ${to}, ${(left?t.left:t.right).toLocaleLowerCase(L)}</p></div></div><p style="margin-top:10px;font-size:14px">${t.est}</p><div class="row">${btn("st",t.stop)}</div>`}
-  else h.innerHTML=hd(r.m?t.sum(r.m,sec(r.m)):o.side>0?t.N:t.S)+`<ol>${r.l.map(x=>`<li><i>${x[0]}</i><span>${x[1]}</span></li>`).join("")}</ol><div class="at" style="margin-top:4px"><i class="dot"></i><span>${mn()}</span><button class="lk" id="ch">${t.chg}</button></div><div class="row">${btn("im",t.im)}${r.m?btn("go",t.go,"p"):""}</div>`;
+    h.innerHTML=`<div class="big"><i>${dir>0?"↑":"↓"}</i><div><b id="sum"></b><p>No. ${to}, ${(left?t.left:t.right).toLocaleLowerCase(L)}</p></div>${btn("st",t.stop)}</div>`}
+  else h.innerHTML=hd(r.l.map(x=>x[1].replace(/\.$/,"")).join(". ")+".")+`<div class="row">${btn("im",t.im)}${r.m?btn("go",t.go,"p"):""}</div>`;
   on("cl",clear);on("ot",()=>{clear();$("q").focus()});on("st",()=>{me.s=nearest(pos);halt();all()});on("ch",()=>pk(true));on("im",()=>{const v=to;to=null;setShop(v)});on("go",start)}
 function nearest(p){let b=null;for(const n in S)if(!b||Math.abs(S[n].t-p)<Math.abs(S[b].t-p))b=n;return+b}
 function halt(){if(walk)cancelAnimationFrame(walk);walk=null;pos=null}
 function clear(){halt();done=false;to=null;$("q").value="";$("x").hidden=true;all()}
-function start(){const a=mt(),b=S[to].t,t0=performance.now(),d=Math.sign(b-a);walk=1;pos=a;sheet();
+function start(){const a=mt(),b=S[to].t,t0=performance.now(),d=Math.sign(b-a);if(ov)over(false);walk=1;pos=a;sheet();
   const f=n=>{if(!walk)return;const p=a+d*1.2*Math.max(0,n-t0)/1000;pos=d>0?Math.min(p,b):Math.max(p,b);draw();scroll(pos);const m=Math.round(Math.abs(b-pos)),e=$("sum");if(e)e.textContent=m+" m";
-    if(pos===b){const v=to;halt();me.s=+v;wd=d;done=true;all()}else walk=requestAnimationFrame(f)};walk=requestAnimationFrame(f)}
-function all(){draw();sheet()}
+    if(pos===b){const v=to;halt();me.s=+v;wd=d;done=true;low=false;all()}else walk=requestAnimationFrame(f)};walk=requestAnimationFrame(f)}
+function all(){draw();sheet();if(away)bars(true);measure();seen()}
 function setGate(g){halt();done=false;me={g,s:null};wd=ed();all();scroll(mt())}
 function setShop(n){halt();done=false;me.s=n;const d=n?S[n].t-GT[me.g]:0;wd=Math.abs(d)>1?Math.sign(d):ed();all();scroll(mt())}
-function setTo(n){halt();done=false;to=+n;pick=false;list(false);all();scroll(mt());try{history.replaceState(null,"","#shop-"+n)}catch(e){}}
-function pk(v){done=false;if(v&&pos!==null)me.s=nearest(pos);pick=v;if(v){halt();list(false)}all()}
-const seen=()=>{const w=$("mw"),k=w.clientWidth/VW,d=y(pos??mt())*k-w.scrollTop;$("loc").hidden=d>0&&d<w.clientHeight};$("mw").onscroll=seen;
+function setTo(n){halt();done=false;low=false;to=+n;pick=false;list(false);all();scroll(mt());try{history.replaceState(null,"","#shop-"+n)}catch(e){}}
+function pk(v){done=false;low=false;if(v&&pos!==null)me.s=nearest(pos);pick=v;if(v){halt();list(false)}all()}
+const seen=()=>{if(ov){$("loc").hidden=true;return}const w=$("mw"),k=w.clientWidth/VW,d=y(pos??mt())*k+hh-w.scrollTop;$("loc").hidden=d>(away?0:hh)&&d<w.clientHeight-(away?0:sh)};
+// moving the map slides the bars away; swiping back, or a tap on the map, returns them
+["touchmove","wheel"].forEach(e=>$("mw").addEventListener(e,()=>{user=true},{passive:true}));
+$("mw").onscroll=()=>{const w=$("mw"),n=Math.max(0,Math.min(w.scrollTop,w.scrollHeight-w.clientHeight)),d=n-last;last=n;seen();if(!user||ov||walk||!d)return;if(d*acc<0)acc=0;acc+=d;const g=Math.sign(acc);
+  if(!away&&g!==shown&&Math.abs(acc)>24){bars(false);hid=g}else if(away&&g!==hid&&Math.abs(acc)>40){bars(true);shown=g}};
+$("mw").addEventListener("click",()=>{if(away)bars(true)});$("app").addEventListener("focusin",e=>{if(away&&!e.target.closest("#stage"))bars(true)});
+function over(v){ov=v;$("mw").className=v?"all":"";$("ov").textContent=v?T[L].zoom:T[L].full;draw();scroll(pos??mt())}
+$("ov").onclick=()=>over(!ov);
+// swipe a bar away, tap or swipe its handle to bring it back
+let swiped=0;
+function swipe(el,dir,get,set){let y0=null,dy=0,id;
+  el.addEventListener("pointerdown",e=>{if(e.target.closest("select,input"))return;y0=e.clientY;dy=0;id=e.pointerId;$("app").classList.remove("sl");el.classList.remove("snap")});
+  el.addEventListener("pointermove",e=>{if(y0===null||e.pointerId!==id)return;dy=e.clientY-y0;if(Math.abs(dy)>10){try{el.setPointerCapture(id)}catch(x){}const v=dy*dir;el.style.transform=`translateY(${(get()?Math.max(v,-14):Math.max(v,-6))*dir}px)`}});
+  const end=e=>{if(y0===null)return;y0=null;el.classList.add("snap");el.style.transform="";const v=dy*dir;if(Math.abs(dy)>10)swiped=Date.now();if(e.type==="pointerup"){if(v>36&&!get())set(true);else if(v<-20&&get())set(false)}};
+  el.addEventListener("pointerup",end);el.addEventListener("pointercancel",end);
+  el.addEventListener("click",e=>{if(Date.now()-swiped<350){e.stopPropagation();e.preventDefault()}},true)}
+const setLow=v=>{if(v&&pick)pick=false;low=v;all()},hLow=()=>$("top").parentNode.classList.contains("low"),setH=v=>{$("top").parentNode.classList.toggle("low",v);measure();$("hg").ariaLabel=v?T[L].up:T[L].down;seen()};
+swipe($("sheet"),1,()=>low,setLow);swipe($("top").parentNode,-1,hLow,setH);
+$("grip").onclick=()=>setLow(!low);$("hg").onclick=()=>setH(!hLow());
 $("tc").onclick=()=>pk(!pick);
 $("loc").onclick=()=>scroll(pos??mt(),1);
 $("map").onclick=e=>{const s=e.target.closest("[data-n]"),g=e.target.closest("[data-g]");
   if(s)pick?setShop(+s.dataset.n):($("q").value="",setTo(s.dataset.n));else if(g)setGate(g.dataset.g)};
-function list(v){$("res").hidden=!v;$("sheet").hidden=v;$("x").hidden=!v&&!$("q").value}
+function list(v){$("res").hidden=!v;$("sheet").hidden=v;$("x").hidden=!v&&!$("q").value;measure()}
 function find(){const v=nz($("q").value),r=$("res");list(true);
   const h=Object.keys(S).filter(n=>!v||(/^\d+$/.test(v)?n.startsWith(v):nz(NAMES[n]||"").includes(v))).sort((a,b)=>/^\d/.test(v)?a-b:(NAMES[a]||"~").localeCompare(NAMES[b]||"~","tr"));
   r.innerHTML=h.map(n=>`<li><button data-n="${n}"><b class="no">${n}</b><span>${esc(NAMES[n]||T[L].noN)}</span></button></li>`).join("")||`<li><p>${T[L].none}</p></li>`;r.scrollTop=0}
@@ -156,14 +183,14 @@ $("x").onclick=()=>{$("q").value="";$("q").blur();list(false)};
 $("res").onclick=e=>{const b=e.target.closest("button");if(b){$("q").value=NAMES[b.dataset.n]||b.dataset.n;$("q").blur();setTo(b.dataset.n)}};
 const op=(i,a,n)=>$(i).innerHTML=a.map((x,k)=>`<label><input type="radio" name="${n}" id="${n}${k}" value="${esc(x)}">${esc(x)}</label>`).join("");
 function lang(l){L=l;const t=T[l];document.documentElement.lang=l;$("lng").textContent=t.lng;$("lng").lang=l==="tr"?"en":"tr";
-  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);$("q").placeholder=$("q").ariaLabel=t.find;$("x").ariaLabel=t.clr;$("loc").ariaLabel=t.cen;$("fx").ariaLabel=t.close;
-  op("f1",GA,"g1");op("f2",t.o2,"g2");op("f3",t.o3,"g3");if(!$("res").hidden)find();all()}
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);$("q").placeholder=$("q").ariaLabel=t.find;$("x").ariaLabel=t.clr;$("loc").ariaLabel=t.cen;$("ov").textContent=ov?t.zoom:t.full;$("fx").ariaLabel=t.close;$("hg").ariaLabel=hLow()?t.up:t.down;
+  op("f1",t.o2,"g1");op("f2",t.o2,"g2");op("f3",t.o3,"g3");if(!$("res").hidden)find();all()}
 $("lng").onclick=()=>lang(L==="tr"?"en":"tr");$("fx").onclick=()=>$("fb").close();
 $("send").onclick=()=>{const t=T[L],v=n=>(document.querySelector(`input[name=${n}]:checked`)||{}).value||"–",m=`Yedi Kapı, Kuyumcular Çarşısı\n${t.q1} ${v("g1")}\n${t.q2} ${v("g2")}\n${t.q3} ${v("g3")}\n${t.q4}: ${$("f4").value.trim()||"–"}\n${t.q5}: ${$("f5").value.trim()||"–"}`;
   $("fo").innerHTML=`<p>${esc(t.rd)}</p><div class="msg">${esc(m)}</div><div class="row"><button class="b" id="cp">${t.copy}</button><a class="b p" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(m)}">${t.wa}</a></div>`;$("cp").onclick=e=>navigator.clipboard.writeText(m).then(()=>e.target.textContent=t.ok).catch(()=>{})};
 // QR codes: #gate-a … #gate-g and #at-24 set where you stand, #shop-24 opens a destination
 function hash(){const m=/^#(gate|at|shop)-(\w+)$/.exec(location.hash);if(!m)return;const v=m[2].toUpperCase();if(m[1]==="gate"&&v in GT)setGate(v);if(m[1]==="at"&&S[v])setShop(+v);if(m[1]==="shop"&&S[v])setTo(v)}
-addEventListener("hashchange",hash);addEventListener("resize",()=>scroll(pos??mt()));lang(/^tr/i.test(navigator.language)?"tr":"en");scroll(0);hash();
+addEventListener("hashchange",hash);addEventListener("resize",()=>{if(!$("res").hidden)return;measure();scroll(pos??mt())});lang(/^tr/i.test(navigator.language)?"tr":"en");scroll(0);hash();
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body></html>
